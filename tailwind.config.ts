@@ -9,7 +9,21 @@ const config: Config = {
   ],
   theme: {
   	extend: {
+  		fontFamily: {
+  			sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
+  			display: ['var(--font-syne)', 'sans-serif'],
+  			serif: ['var(--font-serif)', 'Georgia', 'serif'],
+  			mono: ['var(--font-geist-mono)', 'monospace']
+  		},
   		colors: {
+  			void: '#07080a',
+  			coal: '#0e1013',
+  			bone: '#e9e6de',
+  			sky: {
+  				DEFAULT: '#38bdf8',
+  				dim: '#0ea5e9'
+  			},
+  			line: 'rgba(233,230,222,0.14)',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

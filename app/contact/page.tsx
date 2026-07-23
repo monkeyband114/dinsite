@@ -1,50 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/hooks/use-toast";
-import {
-  MapPin,
-  Phone,
-  Mail,
-  VibrateIcon,
-  MessageCircleIcon,
-} from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
+import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 import emailjs from "@emailjs/browser";
+import PageHero from "@/components/site/PageHero";
+import FadeIn from "@/components/anim/FadeIn";
+import Magnetic from "@/components/anim/Magnetic";
+import { contact } from "@/lib/data";
 
-const fadeIn = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
-
-const stagger = {
-  visible: { transition: { staggerChildren: 0.1 } },
-};
+type Status = "idle" | "sending" | "sent" | "error";
 
 export default function Contact() {
-  const [formRef, formInView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-  const [infoRef, infoInView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-  const { toast } = useToast();
-
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState<Status>("idle");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -54,8 +23,7 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-
+    setStatus("sending");
     try {
       await emailjs.send(
         "YOUR_SERVICE_ID", // Replace with your EmailJS service ID
@@ -64,183 +32,164 @@ export default function Contact() {
           from_name: formData.name,
           from_email: formData.email,
           message: formData.message,
-          to_email: "info@dinstack.com.ng",
+          to_email: contact.email,
         },
-        "YOUR_USER_ID", // Replace with your EmailJS user ID
+        "YOUR_USER_ID", // Replace with your EmailJS public key
       );
-
-      toast({
-        title: "Message Sent!",
-        description: "We'll get back to you as soon as possible.",
-      });
-
+      setStatus("sent");
       setFormData({ name: "", email: "", message: "" });
     } catch (error) {
       console.error("Error sending email:", error);
-      toast({
-        title: "Error",
-        description:
-          "There was an error sending your message. Please try again later.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
+      setStatus("error");
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <section className="relative bg-sky-600 text-white py-20">
-        <Image
-          src="/contact-bg.jpg"
-          alt="Contact Us Background"
-          layout="fill"
-          objectFit="cover"
-          className="absolute inset-0 mix-blend-overlay"
-        />
-        <div className="container mx-auto px-4 relative z-10">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 text-center">
-            Contact Us
-          </h1>
-          <p className="text-xl mb-8 max-w-2xl mx-auto text-center">
-            We'd love to hear from you. Get in touch with us for any inquiries
-            or collaborations.
-          </p>
-        </div>
-      </section>
+    <>
+      <PageHero
+        label="Contact"
+        lines={[
+          "Let’s build",
+          <span key="l2">
+            something{" "}
+            <em className="font-serif font-normal italic text-sky">rare.</em>
+          </span>,
+        ]}
+        sub="Tell us what you’re making. We reply within one business day — usually faster."
+      />
 
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12">
-            <motion.div
-              ref={formRef}
-              initial="hidden"
-              animate={formInView ? "visible" : "hidden"}
-              variants={stagger}>
-              <Card>
-                <CardContent className="p-6">
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <motion.div variants={fadeIn}>
-                      <label
-                        htmlFor="name"
-                        className="block text-sm font-medium text-gray-700 mb-1">
-                        Name
-                      </label>
-                      <Input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        required
-                        className="w-full"
-                      />
-                    </motion.div>
-                    <motion.div variants={fadeIn}>
-                      <label
-                        htmlFor="email"
-                        className="block text-sm font-medium text-gray-700 mb-1">
-                        Email
-                      </label>
-                      <Input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                        className="w-full"
-                      />
-                    </motion.div>
-                    <motion.div variants={fadeIn}>
-                      <label
-                        htmlFor="message"
-                        className="block text-sm font-medium text-gray-700 mb-1">
-                        Message
-                      </label>
-                      <Textarea
-                        id="message"
-                        name="message"
-                        value={formData.message}
-                        onChange={handleChange}
-                        required
-                        className="w-full h-32"
-                      />
-                    </motion.div>
-                    <motion.div variants={fadeIn}>
-                      <Button
-                        type="submit"
-                        className="w-full bg-sky-600 text-white hover:bg-sky-700"
-                        disabled={isSubmitting}>
-                        {isSubmitting ? "Sending..." : "Send Message"}
-                      </Button>
-                    </motion.div>
-                  </form>
-                </CardContent>
-              </Card>
-            </motion.div>
+      <section className="container-x pb-28 sm:pb-40">
+        <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1.3fr_1fr] lg:gap-24">
+          <FadeIn>
+            <form onSubmit={handleSubmit} className="flex flex-col gap-10">
+              <div>
+                <label htmlFor="name" className="label-mono">
+                  01 — Your name
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Ada Lovelace"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  className="input-line mt-2"
+                />
+              </div>
 
-            <motion.div
-              ref={infoRef}
-              initial="hidden"
-              animate={infoInView ? "visible" : "hidden"}
-              variants={stagger}
-              className="space-y-8">
-              <motion.div variants={fadeIn}>
-                <h2 className="text-2xl font-bold mb-4 text-sky-800">
-                  Contact Information
-                </h2>
-                <p className="text-gray-600 mb-6">
-                  Feel free to reach out to us using any of the following
-                  methods. We're here to help!
+              <div>
+                <label htmlFor="email" className="label-mono">
+                  02 — Your email
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="ada@company.com"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                  className="input-line mt-2"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="message" className="label-mono">
+                  03 — About the project
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={4}
+                  placeholder="What are we building? Timeline? Budget range?"
+                  value={formData.message}
+                  onChange={handleChange}
+                  required
+                  className="input-line mt-2 resize-none"
+                />
+              </div>
+
+              <div className="flex items-center gap-6">
+                <Magnetic>
+                  <button
+                    type="submit"
+                    disabled={status === "sending"}
+                    className="rounded-full bg-bone px-10 py-4 text-sm font-medium text-void transition-colors duration-300 hover:bg-sky disabled:opacity-50">
+                    {status === "sending" ? "Sending…" : "Send message"}
+                  </button>
+                </Magnetic>
+
+                <AnimatePresence mode="wait">
+                  {status === "sent" && (
+                    <motion.p
+                      key="sent"
+                      initial={{ opacity: 0, x: -12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0 }}
+                      className="font-mono text-xs uppercase tracking-[0.2em] text-sky">
+                      Received — talk soon.
+                    </motion.p>
+                  )}
+                  {status === "error" && (
+                    <motion.p
+                      key="error"
+                      initial={{ opacity: 0, x: -12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0 }}
+                      className="font-mono text-xs uppercase tracking-[0.2em] text-red-400">
+                      Something broke — email us directly.
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+              </div>
+            </form>
+          </FadeIn>
+
+          <FadeIn staggerChildren stagger={0.12} className="flex flex-col gap-10">
+            <div className="flex items-start gap-4">
+              <Mail className="mt-1 h-5 w-5 text-sky" />
+              <div>
+                <h3 className="label-mono">Email</h3>
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="link-sweep mt-2 inline-block text-lg text-bone/80 hover:text-bone">
+                  {contact.email}
+                </a>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4">
+              <Phone className="mt-1 h-5 w-5 text-sky" />
+              <div>
+                <h3 className="label-mono">Phone</h3>
+                <p className="mt-2 text-lg text-bone/80">{contact.phone}</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4">
+              <MapPin className="mt-1 h-5 w-5 text-sky" />
+              <div>
+                <h3 className="label-mono">Studio</h3>
+                <p className="mt-2 max-w-xs leading-relaxed text-bone/80">
+                  {contact.address}
                 </p>
-              </motion.div>
-              <motion.div
-                variants={fadeIn}
-                className="flex items-start space-x-4">
-                <MapPin className="w-6 h-6 text-sky-600 mt-1" />
-                <div>
-                  <h3 className="font-semibold text-sky-800">Address</h3>
-                  <p className="text-gray-600">
-                    160 Off Aworenshoki Expressway Iduma Street Ikeja Lagos,
-                    12345
-                  </p>
-                </div>
-              </motion.div>
-              <motion.div
-                variants={fadeIn}
-                className="flex items-start space-x-4">
-                <Phone className="w-6 h-6 text-sky-600 mt-1" />
-                <div>
-                  <h3 className="font-semibold text-sky-800">Phone</h3>
-                  <p className="text-gray-600">+1 (123) 456-7890</p>
-                </div>
-              </motion.div>
-              <motion.div
-                variants={fadeIn}
-                className="flex items-start space-x-4">
-                <Mail className="w-6 h-6 text-sky-600 mt-1" />
-                <div>
-                  <h3 className="font-semibold text-sky-800">Email</h3>
-                  <p className="text-gray-600">info@dinstack.com.ng</p>
-                </div>
-              </motion.div>
-              <motion.div
-                variants={fadeIn}
-                className="flex items-start space-x-4">
-                <Link href="https://wa.me/message/PRNTIYGBIOHLA1" passHref>
-                  <Button
-                    className="bg-green-500 text-white hover:bg-green-600 mt-4"
-                    rel="noopener noreferrer">
-                    <VibrateIcon className="w-10 h-10" />
-                    Contact Us via WhatsApp
-                  </Button>
-                </Link>
-              </motion.div>
-            </motion.div>
-          </div>
+              </div>
+            </div>
+
+            <div className="border-t border-line pt-8">
+              <a
+                href={contact.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-3 rounded-full border border-bone/20 px-7 py-3.5 text-sm transition-colors duration-300 hover:border-sky hover:bg-sky hover:text-void">
+                <MessageCircle className="h-4 w-4 text-sky transition-colors group-hover:text-void" />
+                Chat on WhatsApp
+              </a>
+            </div>
+          </FadeIn>
         </div>
       </section>
-    </div>
+    </>
   );
 }

@@ -1,179 +1,153 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
+import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight } from "lucide-react";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import PageHero from "@/components/site/PageHero";
+import TextReveal from "@/components/anim/TextReveal";
+import FadeIn from "@/components/anim/FadeIn";
+import Stats from "@/components/home/Stats";
+import Team from "@/components/home/Team";
 
-const fadeIn = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
-
-const stagger = {
-  visible: { transition: { staggerChildren: 0.1 } },
-};
-
-const team = [
+const values = [
   {
-    name: "Michael Adawaren",
-    role: "Machine learning Engineer",
-    bio: "Michael is a Ethusiastic ML Enginneer with 5 years of experience in creating Machine learning piplines and intaracting with a wide range of Apis.",
-    image: "/developer0.jpg",
+    index: "01",
+    title: "Craft",
+    description:
+      "Every pixel and every query gets the same scrutiny. Good enough isn’t.",
   },
   {
-    name: "Shem Itoya",
-    role: "Frontend Developer",
-    bio: "Shem is a passionate frontend developer with 5 years of experience in creating responsive and user-friendly web applications.",
-    image: "/developer1.jpg",
+    index: "02",
+    title: "Candour",
+    description:
+      "We tell you the honest timeline, not the one that wins the pitch.",
   },
   {
-    name: "Jeffrey Omamoke",
-    role: "Backend Developer",
-    bio: "Jeffrey is an experienced backend developer specializing in scalable server-side applications and database management.",
-    image: "/developer2.jpg",
+    index: "03",
+    title: "Ownership",
+    description:
+      "Your product is treated like ours — uptime, costs, roadmap and all.",
   },
   {
-    name: "David Kim",
-    role: "UI/UX Designer",
-    bio: "David brings creativity and user-centric design principles to every project, ensuring intuitive and visually appealing interfaces.",
-    image: "/developer5.jpg",
-  },
-  {
-    name: "Lesley Ayemi",
-    role: "Full Stack Developer",
-    bio: "Lesley is a versatile full stack developer with expertise in both frontend and backend technologies, bridging the gap between design and functionality.",
-    image: "/developer3.jpg",
-  },
-  {
-    name: "Ogehuku Chike",
-    role: "ML Enginer",
-    bio: "Chike is a versatile ML expert and Data Analysist with expertice on a varity of Analysis tool such as powerBI Tableau excel and Python thus being able to bring Insight Required data",
-    image: "/developer4.jpg",
-  },
-  {
-    name: "Onos Omuah",
-    role: "Frontend Developer",
-    bio: "Onos is a passionate frontend developer & Creative Designer Turning Ideas into Engaging Digital Experiences.",
-    image: "/developer8.jpg",
+    index: "04",
+    title: "Longevity",
+    description:
+      "Systems built to outlive trends — and partnerships that last years.",
   },
 ];
 
 export default function About() {
-  const [heroRef, heroInView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-  const [missionRef, missionInView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-  const [teamRef, teamInView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
+  const storyRef = useRef<HTMLElement>(null);
+  const imgWrap = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return;
+      gsap.fromTo(
+        imgWrap.current!.querySelector("img"),
+        { yPercent: -8, scale: 1.15 },
+        {
+          yPercent: 8,
+          scale: 1.15,
+          ease: "none",
+          scrollTrigger: {
+            trigger: imgWrap.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        },
+      );
+    },
+    { scope: storyRef },
+  );
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <motion.section
-        ref={heroRef}
-        initial="hidden"
-        animate={heroInView ? "visible" : "hidden"}
-        variants={stagger}
-        className="relative bg-sky-600 text-white py-20">
-        <Image
-          src="/about-bg.jpg"
-          alt="About Us Background"
-          layout="fill"
-          objectFit="cover"
-          className="absolute inset-0 mix-blend-overlay"
-        />
-        <div className="container mx-auto px-4 relative z-10">
-          <motion.h1
-            variants={fadeIn}
-            className="text-4xl md:text-5xl font-bold mb-6 text-center">
-            About DinStack
-          </motion.h1>
-          <motion.p
-            variants={fadeIn}
-            className="text-xl mb-8 max-w-2xl mx-auto text-center">
-            We are a team of passionate developers and designers dedicated to
-            creating exceptional web solutions for businesses of all sizes.
-          </motion.p>
-        </div>
-      </motion.section>
+    <>
+      <PageHero
+        label="About us"
+        lines={[
+          "We are the",
+          <span key="mid">
+            <em className="font-serif font-normal italic text-sky">product</em>{" "}
+            people.
+          </span>,
+        ]}
+        sub="A studio of engineers and designers who’d rather ship one exceptional product than ten forgettable ones."
+      />
 
-      <motion.section
-        ref={missionRef}
-        initial="hidden"
-        animate={missionInView ? "visible" : "hidden"}
-        variants={stagger}
-        className="py-20">
-        <div className="container mx-auto px-4">
-          <motion.h2
-            variants={fadeIn}
-            className="text-3xl font-bold mb-8 text-center text-sky-800">
-            Our Mission
-          </motion.h2>
-          <motion.p
-            variants={fadeIn}
-            className="text-xl mb-8 max-w-3xl mx-auto text-center text-gray-600">
-            At DinStack, we strive to empower businesses with cutting-edge web
-            solutions that drive growth, enhance user experiences, and stay
-            ahead in the digital landscape.
-          </motion.p>
-          <motion.div variants={fadeIn} className="flex justify-center">
-            <Button
-              asChild
-              size="lg"
-              className="bg-sky-600 text-white hover:bg-sky-700">
-              <Link href="/contact">
-                Work With Us <ArrowRight className="ml-2" />
-              </Link>
-            </Button>
-          </motion.div>
-        </div>
-      </motion.section>
+      <section ref={storyRef} className="container-x pb-24 sm:pb-36">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-2">
+          <div
+            ref={imgWrap}
+            className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-line lg:aspect-auto lg:min-h-[34rem]">
+            <Image
+              src="/about-bg.jpg"
+              alt="The Dinstack studio at work"
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover opacity-80 will-change-transform"
+            />
+          </div>
 
-      <motion.section
-        ref={teamRef}
-        initial="hidden"
-        animate={teamInView ? "visible" : "hidden"}
-        variants={stagger}
-        className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <motion.h2
-            variants={fadeIn}
-            className="text-3xl font-bold mb-12 text-center text-sky-800">
-            Meet Our Team
-          </motion.h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {team.map((member, index) => (
-              <motion.div key={index} variants={fadeIn}>
-                <Card className="overflow-hidden">
-                  <Image
-                    src={member.image}
-                    alt={member.name}
-                    width={300}
-                    height={300}
-                    className="w-full h-64 object-cover"
-                  />
-                  <CardContent className="p-6">
-                    <h3 className="text-xl font-semibold mb-2 text-sky-700">
-                      {member.name}
-                    </h3>
-                    <p className="text-gray-600 mb-4">{member.role}</p>
-                    <p className="text-sm text-gray-500">{member.bio}</p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
+          <div className="flex flex-col justify-center gap-8">
+            <TextReveal
+              as="h2"
+              className="font-display text-4xl font-bold tracking-tighter sm:text-5xl">
+              Founded in Lagos.{" "}
+              <em className="font-serif font-normal italic text-sky">
+                Built for everywhere.
+              </em>
+            </TextReveal>
+            <FadeIn staggerChildren className="flex flex-col gap-6">
+              <p className="leading-relaxed text-bone/60">
+                Dinstack started in 2019 with a simple irritation: too much
+                software looked fine in a demo and fell apart in production.
+                We set out to build the studio we wished we could hire.
+              </p>
+              <p className="leading-relaxed text-bone/60">
+                Seven years on we’ve shipped 40+ products across e-commerce,
+                fintech, health, logistics and AI — for founders on three
+                continents. The irritation hasn’t gone anywhere. Neither have
+                our standards.
+              </p>
+              <p className="leading-relaxed text-bone/60">
+                We stay deliberately small. Every project gets senior hands,
+                short feedback loops and a team that answers its own pager.
+              </p>
+            </FadeIn>
           </div>
         </div>
-      </motion.section>
-    </div>
+      </section>
+
+      <section className="container-x pb-24 sm:pb-36">
+        <FadeIn>
+          <span className="label-mono">What we stand for</span>
+        </FadeIn>
+        <FadeIn
+          staggerChildren
+          stagger={0.12}
+          className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {values.map((v) => (
+            <div
+              key={v.index}
+              className="group flex min-h-[15rem] flex-col justify-between rounded-3xl border border-line bg-coal p-8 transition-colors duration-500 hover:border-sky/50">
+              <span className="font-mono text-xs text-sky">{v.index}</span>
+              <div>
+                <h3 className="font-display text-2xl font-bold tracking-tight">
+                  {v.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-bone/60">
+                  {v.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </FadeIn>
+      </section>
+
+      <Stats />
+      <Team />
+    </>
   );
 }
