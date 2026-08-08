@@ -72,11 +72,11 @@ export default function Cursor() {
     <>
       <div
         ref={dotRef}
-        className="pointer-events-none fixed left-0 top-0 z-[99] h-3 w-3 rounded-full bg-bone opacity-0 mix-blend-difference"
+        className="pointer-events-none fixed left-0 top-0 z-[112] h-3 w-3 rounded-full bg-bone opacity-0 mix-blend-difference"
       />
       <div
         ref={bubbleRef}
-        className="pointer-events-none invisible fixed left-0 top-0 z-[98] flex h-20 w-20 scale-0 items-center justify-center rounded-full bg-bone text-void opacity-0">
+        className="pointer-events-none invisible fixed left-0 top-0 z-[111] flex h-20 w-20 scale-0 items-center justify-center rounded-full bg-bone text-void opacity-0">
         <span className="font-mono text-[10px] uppercase tracking-[0.2em]" />
       </div>
     </>

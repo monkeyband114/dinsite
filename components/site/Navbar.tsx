@@ -14,6 +14,7 @@ const links = [
   { href: "/#work", label: "Work" },
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
+  { href: "/internship", label: "Internship" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -25,6 +26,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const bar = useRef<HTMLElement>(null);
   const pathname = usePathname();
+  const isLightPage = pathname === "/internship";
 
   // close the overlay when navigating
   useEffect(() => {
@@ -75,7 +77,11 @@ export default function Navbar() {
         ref={bar}
         style={{ opacity: 0 }}
         className={`fixed inset-x-0 top-0 z-[60] transition-colors duration-500 ${
-          scrolled && !open ? "bg-void/70 backdrop-blur-md" : "bg-transparent"
+          isLightPage
+            ? "bg-white/95 text-slate-900 backdrop-blur-md"
+            : scrolled && !open
+              ? "bg-void/70 backdrop-blur-md"
+              : "bg-transparent"
         }`}>
         <nav className="container-x flex h-20 items-center justify-between">
           <Link
@@ -90,14 +96,20 @@ export default function Navbar() {
               <Link
                 key={l.href}
                 href={l.href}
-                className="link-sweep font-mono text-[12px] uppercase tracking-[0.25em] text-bone/70 transition-colors hover:text-bone">
+                className={`link-sweep font-mono text-[12px] uppercase tracking-[0.25em] transition-colors ${
+                  isLightPage
+                    ? "text-slate-900/70 hover:text-slate-900"
+                    : "text-bone/70 hover:text-bone"
+                }`}>
                 {l.label}
               </Link>
             ))}
             <Magnetic>
               <Link
                 href="/contact"
-                className="rounded-full bg-bone px-6 py-2.5 text-sm font-medium text-void transition-colors duration-300 hover:bg-sky">
+                className={`rounded-full px-6 py-2.5 text-sm font-medium transition-colors duration-300 hover:bg-sky ${
+                  isLightPage ? "bg-slate-900 text-white" : "bg-bone text-void"
+                }`}>
                 Start a project
               </Link>
             </Magnetic>
@@ -110,11 +122,11 @@ export default function Navbar() {
             className="relative z-[75] flex h-11 w-11 flex-col items-center justify-center gap-[7px] md:hidden">
             <motion.span
               animate={open ? { rotate: 45, y: 4.5 } : { rotate: 0, y: 0 }}
-              className="block h-[1.5px] w-7 bg-bone"
+              className={`block h-[1.5px] w-7 ${isLightPage ? "bg-slate-900" : "bg-bone"}`}
             />
             <motion.span
               animate={open ? { rotate: -45, y: -4.5 } : { rotate: 0, y: 0 }}
-              className="block h-[1.5px] w-7 bg-bone"
+              className={`block h-[1.5px] w-7 ${isLightPage ? "bg-slate-900" : "bg-bone"}`}
             />
           </button>
         </nav>

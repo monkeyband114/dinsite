@@ -197,6 +197,18 @@ export const team = [
     skills: "Python · Django · PostgreSQL",
     image: "/developer3.jpg",
   },
+  {
+    name: "Victory Akaogor",
+    role: "Project Management",
+    skills: "Strategy · Delivery · Operations",
+    image: "/pm.jpg",
+  },
+  {
+    name: "Omuah Onoriode",
+    role: "Frontend Engineer",
+    skills: "React · Bootstrap · Tailwind",
+    image: "/developer8.jpg",
+  },
 ];
 
 export const testimonials = [
