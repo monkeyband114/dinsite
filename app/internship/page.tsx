@@ -13,7 +13,7 @@ const TRACK_TAGS = [
   "System Design",
   "Machine Learning & AI",
   "Cybersecurity",
-  "DevOps",
+  "IoT & Embedded Systems",
 ];
 
 type Course = {
@@ -67,11 +67,11 @@ const COURSES: Course[] = [
   },
   {
     index: "06",
-    title: "Development Operations (DevOps)",
+    title: "IoT & Embedded Systems",
     description:
-      "Ship without fear. CI/CD pipelines, infrastructure as code and the monitoring that makes zero-downtime deploys routine, not risky.",
-    skills: ["CI/CD", "Docker", "Cloud Infra", "Monitoring"],
-    image: "/intern5.jpg",
+      "Bring software into the physical world. Build connected devices with microcontrollers, sensors and reliable communication between hardware and the cloud.",
+    skills: ["Microcontrollers", "C/C++", "Sensors", "Connectivity"],
+    image: "/intern6.jpg",
   },
 ];
 

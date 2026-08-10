@@ -9,7 +9,7 @@ const TRACKS = [
   "System Design",
   "Machine Learning & Artificial Intelligence",
   "Cybersecurity",
-  "DevOps (Development Operations)",
+  "IoT & Embedded Systems",
 ];
 
 type Status = "idle" | "submitting" | "success" | "error";
